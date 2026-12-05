@@ -108,6 +108,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=month]::-webkit-date-an
 .tabs button[aria-selected=true]{background:rgba(0,0,0,.09);color:var(--ink)}
 .tabs svg{display:block}
 @media (prefers-color-scheme:dark){.tabs{background:rgba(30,30,30,.78);border-color:rgba(255,255,255,.1)}.tabs button[aria-selected=true]{background:rgba(255,255,255,.16)}}
+.sum{grid-template-columns:repeat(3,minmax(0,1fr))}.sum div{min-width:0}.sum b{white-space:nowrap;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -185,7 +186,9 @@ $("cat").value=o.cat;$("mt").value=o.method;$("amt").value=o.amt;$("memo").value
 $("rc").checked=rule;$("end").value=rule?o.end:"";fillForm();
 $("sv").textContent="수정 저장";$("cn").classList.remove("hide");$("en").textContent=rule?"반복 내역 수정 · 시작일부터 모든 달에 반영돼요":"내역 수정";$("en").classList.remove("hide");
 tab=1;render();window.scrollTo(0,0)}
-function home(){var s=sums(cur);$("si").textContent=won(s.i);$("so").textContent=won(s.o);$("sb").textContent=won(bal(cur));
+function fit(el){el.style.fontSize="";var w=el.clientWidth;if(!w)return;var z=17;while(el.scrollWidth>el.clientWidth&&z>8){z-=.5;el.style.fontSize=z+"px"}}
+window.addEventListener("resize",function(){["si","so","sb"].forEach(function(i){var e=$(i);if(e)fit(e)})});
+function home(){var s=sums(cur);$("si").textContent=won(s.i);$("so").textContent=won(s.o);$("sb").textContent=won(bal(cur));["si","so","sb"].forEach(function(i){fit($(i))});
 $("cf").textContent="이월 "+won(bal(shift(cur,-1)))+" · 이번 달 "+(s.b<0?"−":"+")+won(Math.abs(s.b));
 var dr=sortAsc?-1:1,l=fe(cur).sort(function(a,b){return a.date<b.date?dr:a.date>b.date?-dr:a.id<b.id?dr:a.id>b.id?-dr:0});
 $("ls").innerHTML=l.length?l.map(function(e){return row(e)}).join(""):'<li class="empty">이 달의 내역이 없어요.<br>위에서 첫 내역을 추가해 보세요.</li>'}
